@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nadine Madassou – Serveuse et plongeuse à Brazzaville</title>
+<meta name="description" content="Nadine Madassou, serveuse et plongeuse à Brazzaville : accueil, service en salle, encaissement, hygiène. Disponible en soirée.">
+<meta property="og:title" content="Nadine Madassou – Serveuse et plongeuse à Brazzaville">
+<meta property="og:description" content="Accueil, service en salle, encaissement, hygiène. Disponible en soirée.">
+<meta property="og:type" content="profile">
+<meta name="theme-color" content="#1f2a2e">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --ink: #1f2a2e;
+    --muted: #5b676b;
+    --accent: #b5532f;
+    --accent-dark: #8f3f22;
+    --cream: #faf6f1;
+    --sand: #f3ece4;
+    --line: #e3d8cc;
+    --radius: 14px;
+    --serif: Georgia, "Times New Roman", serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body {
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink); background: var(--cream);
+    font-size: 17px; line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent-dark); }
+  img { max-width: 100%; display: block; }
+  .wrap { width: min(1040px, 100% - 40px); margin-inline: auto; }
+  .skip { position: absolute; left: -999px; }
+  .skip:focus { left: 12px; top: 12px; background: #fff; padding: 8px 12px; z-index: 10; }
+
+  /* Navigation */
+  header.nav {
+    position: sticky; top: 0; z-index: 5;
+    background: rgba(250,246,241,.92);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; }
+  .brand { font: 700 19px var(--serif); color: var(--ink); text-decoration: none; white-space: nowrap; }
+  .nav ul { list-style: none; display: flex; gap: 22px; }
+  .nav ul a { color: var(--ink); text-decoration: none; font-size: 15px; }
+  .nav ul a:hover { color: var(--accent); }
+  @media (max-width: 760px) { .nav ul { display: none; } }
+
+  /* Boutons */
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 22px; border-radius: 999px;
+    font-weight: 600; font-size: 16px; text-decoration: none;
+    border: 2px solid var(--accent); transition: background .15s, color .15s; white-space: nowrap;
+  }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+  .btn-ghost { color: var(--accent-dark); }
+  .btn-ghost:hover { background: var(--accent); color: #fff; }
+  .btn-sm { padding: 8px 16px; font-size: 14px; }
+  .btn svg { width: 18px; height: 18px; }
+
+  /* Accueil */
+  .hero { padding: 72px 0 64px; }
+  .hero .wrap { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: center; }
+  .eyebrow { color: var(--accent); font-weight: 600; letter-spacing: 2px; text-transform: uppercase; font-size: 14px; }
+  .hero h1 { font: 700 clamp(40px, 7vw, 66px)/1.05 var(--serif); margin: 10px 0 18px; }
+  .hero p.lead { font-size: 19px; color: var(--muted); max-width: 34ch; }
+  .hero .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+  .chip { background: var(--sand); border-radius: 999px; padding: 4px 14px; font-size: 14px; color: var(--muted); }
+  .portrait {
+    aspect-ratio: 4 / 5; border-radius: 200px 200px var(--radius) var(--radius);
+    background: linear-gradient(160deg, var(--accent) 0%, #d58a5f 100%);
+    display: grid; place-items: center; overflow: hidden;
+    color: #fff; font: 700 clamp(64px, 12vw, 110px) var(--serif);
+    box-shadow: 0 20px 50px -20px rgba(143,63,34,.55);
+  }
+  .portrait img { width: 100%; height: 100%; object-fit: cover; }
+  @media (max-width: 760px) {
+    .hero { padding: 40px 0 48px; }
+    .hero .wrap { grid-template-columns: 1fr; gap: 32px; }
+    .portrait { order: -1; width: 180px; aspect-ratio: 1; border-radius: 50%; font-size: 64px; }
+  }
+
+  /* Sections */
+  section.block { padding: 64px 0; border-top: 1px solid var(--line); }
+  section.block:nth-of-type(even) { background: #fff; }
+  .block h2 { font: 700 clamp(28px, 4vw, 36px) var(--serif); margin-bottom: 28px; }
+  .block h2 span { display: block; font: 600 13px/1 "Segoe UI", Roboto, Arial, sans-serif; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+  .prose { max-width: 62ch; }
+  .prose p + p { margin-top: 14px; }
+
+  .card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
+  section.block:nth-of-type(even) .card { background: var(--cream); }
+  .card-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; }
+  .card h3 { font-size: 20px; }
+  .meta { color: var(--muted); font-size: 15px; }
+  .card ul { margin: 16px 0 0 20px; }
+  .card ul li { margin-bottom: 8px; }
+  .card ul li::marker { color: var(--accent); }
+
+  .timeline { display: grid; gap: 16px; }
+  .timeline .card { padding: 22px 24px; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; background: var(--sand); color: var(--accent-dark); border-radius: 6px; padding: 2px 8px; margin-left: 6px; vertical-align: 2px; }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  @media (max-width: 760px) { .grid-2 { grid-template-columns: 1fr; } }
+  .skills { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+  .skills li { background: var(--cream); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; font-weight: 500; }
+  .card h3.small { font-size: 17px; margin-bottom: 10px; }
+  .plain { list-style: none; margin: 0 !important; }
+  .plain li { margin-bottom: 6px !important; }
+
+  /* Contact */
+  .contact { background: var(--ink) !important; color: #fff; border-top: 0 !important; }
+  .contact h2 span { color: #e6a27f; }
+  .contact .prose { color: #d7dcdd; }
+  .contact-list { list-style: none; display: grid; gap: 12px; margin: 28px 0 32px; }
+  .contact-list a { color: #fff; font-size: 19px; text-decoration-color: #e6a27f; text-underline-offset: 4px; overflow-wrap: anywhere; }
+  .contact-list .label { display: block; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: #a8b1b3; }
+  .contact .btn-ghost { color: #fff; border-color: #fff; }
+  .contact .btn-ghost:hover { background: #fff; color: var(--ink); }
+  .actions-row { display: flex; flex-wrap: wrap; gap: 12px; }
+  footer { background: var(--ink); color: #8f999b; font-size: 14px; padding: 0 0 32px; }
+
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#accueil">Nadine Madassou</a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#a-propos">À propos</a></li>
+        <li><a href="#experience">Expérience</a></li>
+        <li><a href="#formation">Formation</a></li>
+        <li><a href="#competences">Compétences</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="Nadine-Madassou-CV.pdf" download>CV (PDF)</a>
+  </div>
+</header>
+
+<main id="contenu">
+  <!-- Accueil -->
+  <section class="hero" id="accueil">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Serveuse · Plongeuse · Brazzaville</p>
+        <h1>Nadine Madassou</h1>
+        <p class="lead">Accueil chaleureux, service soigné et salle impeccable : je mets mon sérieux au service de votre restaurant.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="Nadine-Madassou-CV.pdf" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg>
+            Télécharger mon CV
+          </a>
+          <a class="btn btn-ghost" href="#contact">Me contacter</a>
+        </div>
+        <div class="chips">
+          <span class="chip">Disponible en soirée dès 18 h</span>
+          <span class="chip">Permis B</span>
+        </div>
+      </div>
+      <!-- PHOTO : déposer la photo dans assets/photo.jpg puis remplacer « NM » par
+           <img src="assets/photo.jpg" alt="Portrait de Nadine Madassou" width="600" height="750"> -->
+      <div class="portrait" aria-hidden="true">NM</div>
+    </div>
+  </section>
+
+  <!-- À propos -->
+  <section class="block" id="a-propos">
+    <div class="wrap"><div class="prose">
+      <h2><span>À propos</span>Qui suis-je&nbsp;?</h2>
+      <p>Je suis serveuse à Brazzaville. Au restaurant, j’ai appris à accueillir les clients, à prendre les commandes avec précision, à encaisser et à garder une salle propre et prête pour le service.</p>
+      <p>En parallèle, je suis étudiante en Licence 3 de comptabilité et gestion financière, et je suis une formation en esthétique. Mon objectif&nbsp;: réussir mes études et avoir un impact positif sur les personnes qui m’entourent.</p>
+      <p>Je suis disponible en soirée, à partir de 18&nbsp;h, le jeudi et le vendredi.</p>
+    </div></div>
+  </section>
+
+  <!-- Expérience -->
+  <section class="block" id="experience">
+    <div class="wrap">
+      <h2><span>Expérience</span>En salle</h2>
+      <article class="card">
+        <div class="card-head">
+          <h3>Serveuse <span class="badge">CDD · 3 mois</span></h3>
+          <span class="meta">Juillet – septembre 2022</span>
+        </div>
+        <p class="meta">Restaurant de paris sportifs, Brazzaville</p>
+        <ul>
+          <li>Accueil et installation des clients, présentation du menu et prise de commandes, en notant les demandes spéciales et les allergies.</li>
+          <li>Service à table et conseil sur les plats du jour et les accords mets-vins, en coordination avec la cuisine.</li>
+          <li>Encaissement des additions en espèces et par carte bancaire&nbsp;; réservations par téléphone et en ligne.</li>
+          <li>Mise en place de la salle, de la terrasse et de l’office avant l’ouverture&nbsp;; affichage du menu du jour.</li>
+          <li>Application des règles d’hygiène et de sécurité alimentaire&nbsp;; nettoyage des locaux et du matériel.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- Formation -->
+  <section class="block" id="formation">
+    <div class="wrap">
+      <h2><span>Formation</span>Études et diplômes</h2>
+      <div class="timeline">
+        <article class="card">
+          <div class="card-head">
+            <h3>Licence 3 Comptabilité, Gestion financière <span class="badge">En cours</span></h3>
+            <span class="meta">11/2026 – 06/2027</span>
+          </div>
+          <p class="meta">ESGAE, Brazzaville</p>
+        </article>
+        <article class="card">
+          <div class="card-head">
+            <h3>Formation en esthétique <span class="badge">En cours</span></h3>
+            <span class="meta">Depuis 10/2026</span>
+          </div>
+          <p class="meta">Ange Beauty, Brazzaville</p>
+        </article>
+        <article class="card">
+          <div class="card-head">
+            <h3>Diplôme en informatique bureautique</h3>
+            <span class="meta">01/2024 – 04/2024</span>
+          </div>
+          <p class="meta">The Young Teachers’ School, Brazzaville · mention Bien</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Compétences -->
+  <section class="block" id="competences">
+    <div class="wrap">
+      <h2><span>Compétences</span>Ce que j’apporte</h2>
+      <ul class="skills">
+        <li>Accueil et relation client</li>
+        <li>Prise de commande et service à table</li>
+        <li>Encaissement (espèces, carte)</li>
+        <li>Mise en place et entretien de la salle</li>
+        <li>Hygiène et sécurité alimentaire</li>
+        <li>Travail en équipe avec la cuisine</li>
+        <li>Ponctualité et gestion du stress</li>
+        <li>Excel et Word</li>
+      </ul>
+      <div class="grid-2" style="margin-top:24px">
+        <div class="card">
+          <h3 class="small">Langues</h3>
+          <ul class="plain">
+            <li>Français</li>
+            <li>Anglais : débutant (A1)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 class="small">Projet</h3>
+          <p>Feuilles de calcul Excel pour le suivi des stocks.</p>
+        </div>
+        <div class="card">
+          <h3 class="small">Centres d’intérêt</h3>
+          <ul class="plain">
+            <li>Gastronomie et pâtisserie</li>
+            <li>Bénévolat associatif</li>
+            <li>Lecture et chant</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="block contact" id="contact">
+    <div class="wrap">
+      <h2><span>Contact</span>Travaillons ensemble</h2>
+      <p class="prose">Vous cherchez une serveuse ou une plongeuse pour vos soirées à Brazzaville&nbsp;? Écrivez-moi.</p>
+      <ul class="contact-list">
+        <li><span class="label">E-mail</span><a href="mailto:nadine.bibissi@gmail.com">nadine.bibissi@gmail.com</a></li>
+        <!-- TÉLÉPHONE : à activer seulement si Nadine accepte qu'il soit public.
+        <li><span class="label">Téléphone</span><a href="tel:+242068124095">06 812 40 95</a></li>
+        -->
+        <li><span class="label">Ville</span>Brazzaville</li>
+      </ul>
+      <div class="actions-row">
+      <a class="btn btn-ghost" href="Nadine-Madassou-CV.pdf" download>Télécharger mon CV (PDF)</a>
+      <a class="btn btn-ghost" href="cv.html">Voir le CV en ligne</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© Nadine Madassou · Brazzaville</div>
+</footer>
+</body>
+</html>
